@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0;
+color: white;
+text-align: center;
+}
+
+.card {
+background: rgba(0,0,0,0.15);
+padding: 30px;
+border-radius: 20px;
+width: 320px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+font-size: 26px;
+margin-bottom: 20px;
+}
+
+.buttons-area {
+position: relative;
+height: 100px;
+margin-bottom: 10px;
+}
+
+button {
+font-size: 16px;
+padding: 10px 22px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+}
+
+#yes {
+background: #2ecc71;
+color: white;
+position: relative;
+z-index: 2;
+}
+
+#no {
+background: #e74c3c;
+color: white;
+position: absolute;
+left: 180px; /* Yes-ээс зайтай */
+top: 0;
+transition: left 0.05s, top 0.05s; /* хурдан зугтаах */
+}
+
+.note {
+font-size: 14px;
+margin-top: 5px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Azaa will you be my valentine?</h1>
+
+<div class="buttons-area">
+<button id="yes" onclick="sayYes()">Yes 💖</button>
+<button id="no"
+onmouseover="moveNo()"
+ontouchstart="moveNo()">No 😅</button>
+</div>
+
+<div class="note">
+"No" seems bit shy 😈
+</div>
+</div>
+
+<script>
+function sayYes() {
+document.body.innerHTML = `
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+color:white;
+font-family:Arial;
+text-align:center;">
+<h1>Azaa will you be my valentine?</h1>
+<p>YAYYYY 💘🎉</p>
+</div>
+`;
+}
+
+function moveNo() {
+const button = document.getElementById("no");
+const area = document.querySelector(".buttons-area");
+
+const maxX = area.clientWidth - button.offsetWidth;
+const maxY = area.clientHeight - button.offsetHeight;
+
+const x = Math.random() * maxX;
+const y = Math.random() * maxY;
+
+button.style.left = x + "px";
+button.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
